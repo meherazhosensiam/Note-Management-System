@@ -45,7 +45,7 @@ Note-Management-System/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Note-Management-System.git
+git clone https://github.commeherazhosensiam/Note-Management-System.git
 ```
 
 ### 2. Navigate to the Project Directory
