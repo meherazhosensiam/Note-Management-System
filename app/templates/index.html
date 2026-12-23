@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes</title><link rel="stylesheet" href="/static/style.css"></head><body><main>
+<h1>Notes</h1>
+{% if message %}<p role="status">{{ message }}</p>{% endif %}
+{% if not user %}
+<form method="post" action="/web/login">
+ <input name="username" placeholder="Username (letters, numbers, _)" aria-label="Username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+">
+ <input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" required minlength="8" maxlength="128">
+ <button>Log in</button> <button formaction="/web/register">Create account</button>
+</form>
+{% else %}
+<form method="post" action="/web/logout"><p>Signed in as {{ user.username }} <button>Log out</button></p></form>
+<form method="post" action="/web/notes">
+ <input name="title" placeholder="Title" aria-label="Title" maxlength="120" required>
+ <textarea name="body" placeholder="Write your note" aria-label="Note" rows="4"></textarea>
+ <button>Save note</button>
+</form>
+<ul>
+{% for n in notes %}
+ <li class="{{ 'done' if n.done }}"><h2>{{ n.title }}</h2><p>{{ n.body }}</p>
+  <form method="post" action="/web/notes/{{ n.id }}/toggle"><button>{{ 'Mark open' if n.done else 'Mark done' }}</button></form>
+  <details><summary>Edit</summary>
+   <form method="post" action="/web/notes/{{ n.id }}/edit">
+    <input name="title" aria-label="Title" value="{{ n.title }}" maxlength="120" required>
+    <textarea name="body" aria-label="Note" rows="4">
+{{ n.body }}</textarea>
+    <button>Save changes</button>
+   </form></details>
+  <details><summary>Delete</summary>
+   <form method="post" action="/web/notes/{{ n.id }}/delete"><button>Delete this note</button></form></details>
+ </li>
+{% endfor %}
+</ul>
+{% endif %}
+</main></body></html>
